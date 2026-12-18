@@ -1,0 +1,65 @@
+/* Ember Duel — title screen and victory / defeat screens */
+.overlay {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(760px 420px at 50% 30%, rgba(255,122,47,0.30), transparent 66%),
+    rgba(12, 5, 3, 0.86);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+.title-inner, .end-inner { width: min(880px, 94vw); text-align: center; padding: 18px; animation: rise-in 0.6s ease both; }
+.title-suits { font-size: 30px; letter-spacing: 22px; text-indent: 22px; }
+.title-inner h1, .end-inner h1 {
+  font-size: 92px; letter-spacing: 7px; line-height: 1.02; font-weight: 700;
+  background: linear-gradient(180deg, #ffe9c4 8%, #ffb347 48%, #e8641b 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 5px 18px rgba(232,100,27,0.45));
+}
+.tagline { margin-top: 8px; font-size: 23px; font-style: italic; color: #ffd9a8; letter-spacing: 1px; }
+.howto { display: flex; gap: 14px; margin: 30px 0 26px; }
+.howto-card {
+  flex: 1; padding: 16px 15px 14px; border-radius: 14px; text-align: left;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+}
+.howto-card b { display: block; font: 800 15px Verdana, sans-serif; letter-spacing: 2px; color: var(--ember-hot); margin-bottom: 8px; }
+.howto-card span { font-size: 15.5px; line-height: 1.45; color: #efe0c4; }
+.howto-card em { color: #ffd9a8; }
+.difficulty { display: flex; justify-content: center; gap: 14px; }
+.difficulty button, #play-again {
+  padding: 15px 30px; border-radius: 13px; cursor: pointer;
+  background: linear-gradient(180deg, #3a2012, #221006);
+  border: 2px solid rgba(255,179,71,0.5); color: var(--ink);
+  font: 800 19px Verdana, sans-serif; letter-spacing: 2.5px;
+  transition: transform 0.13s, box-shadow 0.13s, border-color 0.13s;
+}
+.difficulty button small { display: block; margin-top: 4px; font: 400 12px Georgia, serif; letter-spacing: 0.4px; color: var(--ink-dim); text-transform: none; }
+.difficulty button:hover, #play-again:hover { transform: translateY(-3px); border-color: #ffe3ae; box-shadow: 0 12px 28px rgba(232,100,27,0.4); }
+.difficulty button.chosen { background: linear-gradient(180deg, #ffb347, #e8641b); color: #38160a; border-color: #ffe3ae; }
+.difficulty button.chosen small { color: rgba(56,22,10,0.78); }
+.title-foot { margin-top: 24px; font-size: 14.5px; color: var(--ink-dim); letter-spacing: 0.6px; }
+/* end screen */
+#end-glyph { font-size: 64px; line-height: 1; color: var(--ember); text-shadow: 0 0 34px rgba(255,150,50,0.9); animation: glyph-pop 0.7s cubic-bezier(0.2,1.6,0.4,1) both; }
+#end-screen.defeat #end-glyph { color: var(--frost); text-shadow: 0 0 34px rgba(79,216,232,0.8); }
+#end-screen.defeat h1 { background: linear-gradient(180deg, #e8fbff 8%, #4fd8e8 52%, #1d7d96 95%); -webkit-background-clip: text; background-clip: text; }
+#end-line { margin-top: 10px; font-size: 22px; font-style: italic; color: #ffd9a8; }
+#end-stats { display: flex; justify-content: center; gap: 14px; margin: 30px 0; flex-wrap: wrap; }
+.stat-box {
+  min-width: 138px; padding: 14px 12px; border-radius: 13px;
+  background: var(--panel); border: 1px solid var(--panel-line);
+}
+.stat-box .stat-num { font: 800 34px Verdana, sans-serif; color: var(--ember-hot); }
+.stat-box .stat-label { margin-top: 4px; font: 700 11px Verdana, sans-serif; letter-spacing: 1.8px; color: var(--ink-dim); }
+#play-again { background: linear-gradient(180deg, #ffb347, #e8641b); color: #38160a; border-color: #ffe3ae; }
+#back-title {
+  margin-left: 12px; padding: 15px 24px; border-radius: 13px; cursor: pointer;
+  background: transparent; border: 2px solid rgba(255,179,71,0.45); color: var(--ink);
+  font: 800 16px Verdana, sans-serif; letter-spacing: 2px;
+}
+#back-title:hover { border-color: #ffe3ae; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes glyph-pop { from { opacity: 0; transform: scale(0.3) rotate(-24deg); } to { opacity: 1; transform: none; } }
+
+/* Screenshot states render settled: no entrance animations mid-flight. */
+body.shot-mode *, body.shot-mode *::before, body.shot-mode *::after { animation: none !important; transition: none !important; }
