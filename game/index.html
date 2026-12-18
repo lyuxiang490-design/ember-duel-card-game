@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Duel — a kindled card duel</title>
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/overlays.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <!-- Opponent hero bar -->
+  <section id="enemy-bar" class="hero-bar enemy">
+    <div class="portrait vex" id="enemy-portrait" title="Vex, Ashen Duelist">
+      <span class="portrait-glyph">♞</span>
+      <span class="hp-badge" id="enemy-hp">30</span>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">VEX <span class="hero-title">Ashen Duelist</span></div>
+      <div class="hp-track"><div class="hp-fill enemy-fill" id="enemy-hp-fill"></div></div>
+      <div class="intent" id="enemy-intent">Vex is watching your hand…</div>
+    </div>
+    <div class="enemy-hand" id="enemy-hand" aria-label="Opponent hand"></div>
+    <div class="pile-box">
+      <div class="pile" id="enemy-deck"><span class="pile-count" id="enemy-deck-count">19</span></div>
+      <div class="pile-label">DECK</div>
+    </div>
+  </section>
+
+  <!-- Battlefield -->
+  <section id="board">
+    <div class="board-row enemy-row" id="enemy-board" aria-label="Opponent battlefield"></div>
+    <div id="midline">
+      <div id="turn-banner">YOUR TURN</div>
+      <div id="chain-meter" title="Play cards of the same suit in a row to kindle them">
+        <span class="chain-flame">▲</span><span id="chain-text">Kindle chain ×0</span>
+      </div>
+      <div id="message" role="status">Play a card, then strike.</div>
+    </div>
+    <div class="board-row player-row" id="player-board" aria-label="Your battlefield"></div>
+  </section>
+
+  <!-- Player hero bar + hand -->
+  <section id="player-bar" class="hero-bar player">
+    <div class="portrait you" id="player-portrait" title="You, the Ember Knight">
+      <span class="portrait-glyph">♜</span>
+      <span class="hp-badge" id="player-hp">30</span>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">YOU <span class="hero-title">Ember Knight</span></div>
+      <div class="hp-track"><div class="hp-fill player-fill" id="player-hp-fill"></div></div>
+      <div class="energy" id="energy" title="Energy refills and grows each turn"></div>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div class="controls">
+      <button id="end-turn" type="button">END TURN <span class="key-hint">Enter</span></button>
+      <div class="control-row">
+        <button id="sound-toggle" type="button" title="Toggle sound">♪ ON</button>
+        <button id="restart" type="button" title="Restart duel">↺</button>
+      </div>
+      <div class="pile-label" id="player-deck-label">DECK 19</div>
+    </div>
+  </section>
+
+  <aside id="log" aria-label="Duel log"></aside>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="title-inner">
+    <div class="title-suits"><span class="suit-ember">▲</span><span class="suit-frost">◆</span><span class="suit-thorn">♣</span><span class="suit-storm">★</span></div>
+    <h1>EMBER&nbsp;DUEL</h1>
+    <p class="tagline">Kindle your suit. Break the Ashen Court.</p>
+    <div class="howto">
+      <div class="howto-card"><b>1 · PLAY</b><span>Spend energy on creatures &amp; spells. Same-suit plays in a row <em>kindle</em>: +1/+1 and stronger spells.</span></div>
+      <div class="howto-card"><b>2 · STRIKE</b><span>Click a ready creature, then a target. <em>Guard</em> must be broken first. <em>Swift</em> strikes at once.</span></div>
+      <div class="howto-card"><b>3 · READ VEX</b><span>Vex's intent is shown every turn — counter the blow you can see coming. Reduce Vex to 0 HP.</span></div>
+    </div>
+    <div class="difficulty">
+      <button type="button" data-difficulty="spark">SPARK<small>gentle first duel</small></button>
+      <button type="button" data-difficulty="ember" class="chosen">EMBER<small>the true duel</small></button>
+      <button type="button" data-difficulty="inferno">INFERNO<small>Vex at full fury</small></button>
+    </div>
+    <p class="title-foot">Mouse or keys 1–7 · Enter ends turn · Esc cancels · sound on ♪</p>
+  </div>
+</div>
+
+<!-- End screen -->
+<div id="end-screen" class="overlay hidden">
+  <div class="end-inner">
+    <div id="end-glyph">▲</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-line">The Ashen Court burns bright — and falls.</p>
+    <div id="end-stats"></div>
+    <button id="play-again" type="button">DUEL AGAIN</button>
+    <button id="back-title" type="button" class="ghost">TITLE SCREEN</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
